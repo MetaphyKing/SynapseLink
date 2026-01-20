@@ -1,0 +1,1 @@
+# EMPTY - Zero dependencies (pure Python 3.8+)

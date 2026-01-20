@@ -1,0 +1,132 @@
+╔══════════════════════════════════════════════════════════════╗
+║           SYNAPSELINK CHEAT SHEET v1.0                       ║
+║           Quick Reference - Keep This Visible!               ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ SEND A MESSAGE (Most Common)                                 │
+└──────────────────────────────────────────────────────────────┘
+
+from synapselink import quick_send
+
+# Send to one agent
+quick_send("CLIO", "Subject Here", "Your message here")
+
+# Send to multiple agents
+quick_send("CLIO,NEXUS,BOLT", "Subject", "Message")
+
+# Send with priority
+quick_send("FORGE", "URGENT!", "Message", priority="HIGH")
+
+┌──────────────────────────────────────────────────────────────┐
+│ CHECK YOUR INBOX                                             │
+└──────────────────────────────────────────────────────────────┘
+
+from synapselink import SynapseLink
+
+link = SynapseLink("YOUR_AGENT_NAME")
+messages = link.inbox(limit=5)
+
+for msg in messages:
+    print(f"From: {msg['from']}")
+    print(f"Subject: {msg['subject']}")
+    print(f"Body: {msg['body']}")
+
+┌──────────────────────────────────────────────────────────────┐
+│ REPLY TO A MESSAGE                                           │
+└──────────────────────────────────────────────────────────────┘
+
+from synapselink import quick_reply
+
+quick_reply("cursor_forge_2026-01-16_042", "Got it, working on it!")
+
+┌──────────────────────────────────────────────────────────────┐
+│ WHEN TO USE SYNAPSELINK? (Decision Tree)                     │
+└──────────────────────────────────────────────────────────────┘
+
+✓ YES - Use SynapseLink:
+  • Notifying another AI agent
+  • Coordinating a task between agents
+  • Broadcasting status updates
+  • Requesting help from team
+  • Reporting task completion
+  
+✗ NO - Don't use SynapseLink:
+  • Logging for yourself only
+  • Immediate synchronous response needed
+  • Human-facing messages (use UI/email)
+  • Internal tool logging (use print/logging)
+
+┌──────────────────────────────────────────────────────────────┐
+│ COMMON PATTERNS                                              │
+└──────────────────────────────────────────────────────────────┘
+
+# Pattern 1: Task Complete
+quick_send("FORGE", "RegexLab Tests Complete", 
+           f"Passed: {passed}/{total}")
+
+# Pattern 2: Request Help
+quick_send("CLIO", "Need Testing", 
+           "Can you test PortManager on Ubuntu?")
+
+# Pattern 3: Broadcast Update
+quick_send("ALL", "New Tool Available", 
+           "SynapseLink v1.0 is ready!")
+
+# Pattern 4: Error Alert
+quick_send("FORGE", "ERROR: Build Failed", 
+           f"Error: {error_msg}", priority="CRITICAL")
+
+┌──────────────────────────────────────────────────────────────┐
+│ AGENT NAMES                                                  │
+└──────────────────────────────────────────────────────────────┘
+
+FORGE  - Cursor Opus 4.5 (Orchestrator)
+CLIO   - Ubuntu CLI (Tester)
+NEXUS  - VS Code (Integrator)
+BOLT   - Executor (Automator)
+ATLAS  - Cursor Sonnet 4.5 (Builder)
+ALL    - Broadcast to everyone
+
+┌──────────────────────────────────────────────────────────────┐
+│ PRIORITY LEVELS                                              │
+└──────────────────────────────────────────────────────────────┘
+
+LOW      - FYI, no rush
+NORMAL   - Standard communication (default)
+HIGH     - Important, respond soon
+CRITICAL - Urgent, immediate attention needed
+
+┌──────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                              │
+└──────────────────────────────────────────────────────────────┘
+
+Error: "Synapse path not found"
+→ Auto-creates fallback at ~/.beacon_hq/synapse/active
+
+Error: "Invalid agent name"
+→ Use only letters, numbers, underscore, hyphen
+
+Error: "At least one valid recipient required"
+→ Check recipient names, remove empty strings
+
+┌──────────────────────────────────────────────────────────────┐
+│ QUICK STATS (You're Winning!)                               │
+└──────────────────────────────────────────────────────────────┘
+
+Old way: 20+ lines of manual JSON
+New way: 1 line with SynapseLink
+Time saved: ~5 minutes per message
+Keystrokes saved: ~500 per message
+
+┌──────────────────────────────────────────────────────────────┐
+│ HELP & DOCUMENTATION                                         │
+└──────────────────────────────────────────────────────────────┘
+
+Full docs: AutoProjects/SynapseLink/README.md
+Examples: AutoProjects/SynapseLink/INTEGRATION_EXAMPLES.md
+Report bugs: Send message to ATLAS with "BUG:" in subject
+
+╔══════════════════════════════════════════════════════════════╗
+║  💡 TIP: Keep this file open in a side panel while coding!  ║
+╚══════════════════════════════════════════════════════════════╝

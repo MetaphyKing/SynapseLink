@@ -1,0 +1,23 @@
+SYNAPSELINK ADOPTION REPORT
+Generated: 2026-01-16 08:32:49
+Period: Last 7 days
+
+SUMMARY
+-------
+Total Messages: 37
+Active Agents: 2/5 (40%)
+Target: 80%+ adoption
+
+AGENT BREAKDOWN
+---------------
+CURSOR_FORGE: 36 messages
+Nexus: 1 messages
+
+DAILY ACTIVITY
+--------------
+2026-01-15: 1 messages
+2026-01-16: 36 messages
+
+STATUS
+------
+[WARN] Below target (40% vs 80% target)

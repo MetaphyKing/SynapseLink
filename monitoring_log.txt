@@ -1,0 +1,55 @@
+
+======================================================================
+               SYNAPSELINK ADOPTION DASHBOARD
+======================================================================
+
+[OVERVIEW] Last 7 days
+  Total Messages: 37
+  Active Agents: 2/5 (40%)
+  [!] BELOW TARGET (need 80%+ adoption)
+
+----------------------------------------------------------------------
+MESSAGES BY AGENT
+----------------------------------------------------------------------
+  [1st]  CURSOR_FORGE         [==============================]  36 msgs
+  [2nd]  Nexus                [                              ]   1 msgs
+
+----------------------------------------------------------------------
+MESSAGES BY DAY
+----------------------------------------------------------------------
+  2026-01-15   [=                                       ]   1 msgs
+  2026-01-16   [========================================]  36 msgs
+
+  Average: 18.5 messages/day
+
+----------------------------------------------------------------------
+MESSAGES BY PRIORITY
+----------------------------------------------------------------------
+  HIGH      :   4 ( 10.8%)
+  NORMAL    :  31 ( 83.8%)
+
+----------------------------------------------------------------------
+RECENT MESSAGES (Last 10)
+----------------------------------------------------------------------
+  01-16 08:32 [!]    CURSOR_FORGE         SYNAPSELINK ADOPTION KICKOFF
+  01-16 03:04 [!]    CURSOR_FORGE         SynapseLink v1.0 PRODUCTION READY
+  01-16 03:03        CURSOR_FORGE         Test
+  01-16 03:03        CURSOR_FORGE         Test
+  01-16 03:03        CURSOR_FORGE         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...
+  01-16 03:03        CURSOR_FORGE         (No Subject)
+  01-16 03:03        CURSOR_FORGE         Multi test
+  01-16 03:03        CURSOR_FORGE         Long test
+  01-16 03:03        CURSOR_FORGE         Unicode Test
+  01-16 03:03        CURSOR_FORGE         Test v0.2
+
+----------------------------------------------------------------------
+RECOMMENDATIONS
+----------------------------------------------------------------------
+  [ACTION] Inactive agents detected:
+    - BOLT_EXECUTOR: Send onboarding message!
+    - VSCODE_NEXUS: Send onboarding message!
+    - CLI_CLIO: Send onboarding message!
+  [ACTION] Below 80% adoption - increase training/support
+
+======================================================================
+
