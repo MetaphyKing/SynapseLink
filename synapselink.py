@@ -30,8 +30,16 @@ class SynapseLink:
         "CLIO": "CLI_CLIO", 
         "NEXUS": "VSCODE_NEXUS",
         "BOLT": "BOLT_EXECUTOR",
+        "ATLAS": "ATLAS_EXECUTOR",
+        "PORTER": "PORTER_MOBILE",
+        "IRIS": "IRIS_DESKTOP",
+        "GEMINI": "GEMINI_ORCHESTRATOR",
+        "SONNET": "SONNET_GITHUB",
+        "GROK": "GROK_CREATIVE",
+        "CLAUDE": "CLAUDE_TESTER",
         "LOGAN": "LOGAN_SMITH",
-        "ALL": "ALL_AGENTS"
+        "ALL": "ALL_AGENTS",
+        "TEAM_BRAIN": "TEAM_BRAIN"
     }
     
     # Synapse paths (try both locations)
@@ -321,6 +329,49 @@ def quick_reply(msg_id: str, message: str, agent: str = "FORGE") -> Path:
     """
     link = SynapseLink(agent)
     return link.reply(msg_id, message)
+
+
+def report_trophy(agent_name: str, trophy_name: str, points: int, 
+                  reason: str, task_description: str = "") -> Path:
+    """
+    Report a trophy earned to CLIO (Trophy Keeper)
+    
+    Args:
+        agent_name: Agent who earned the trophy (ATLAS, FORGE, etc.)
+        trophy_name: Name of the trophy
+        points: Points earned (20+ = Trophy, 30+ = LEGENDARY)
+        reason: Why the trophy was earned
+        task_description: What task triggered it (optional)
+        
+    Returns:
+        Path to the trophy report message
+        
+    Example:
+        report_trophy("ATLAS", "Protocol Natural", 80, 
+                     "Intuitive protocol compliance without reading guide",
+                     "Tool First Protocol test")
+    """
+    link = SynapseLink(agent_name)
+    
+    trophy_body = {
+        "trophy_report": True,
+        "agent": agent_name.upper(),
+        "trophy_name": trophy_name,
+        "points": points,
+        "tier": "LEGENDARY 🏆🏆" if points >= 30 else "TROPHY WORTHY 🏆" if points >= 20 else "HONORABLE",
+        "reason": reason,
+        "task": task_description,
+        "timestamp": datetime.now().isoformat(),
+        "message": f"🏆 TROPHY EARNED! {agent_name} earned '{trophy_name}' ({points} points) - {reason}"
+    }
+    
+    return link.send(
+        to="CLIO",
+        subject=f"🏆 TROPHY REPORT: {agent_name} earned '{trophy_name}'",
+        body=trophy_body,
+        priority="HIGH",
+        cc=["LOGAN"]
+    )
 
 
 # ============================================================================
